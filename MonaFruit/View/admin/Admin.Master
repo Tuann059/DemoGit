@@ -1,0 +1,180 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="MonaFruit.View.admin.Admin" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MonaFruit Admin</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4CAF50",
+                        secondary: "#388E3C",
+                        bgAdmin: "#F8F9FA"
+                    },
+                    fontFamily: {
+                        sans: ['Work Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Style cho menu đang được chọn */
+        .nav-link.active { 
+            background-color: #DCFCE7; /* Màu xanh nhạt */
+            color: #166534; /* Chữ xanh đậm */
+            font-weight: 600; 
+            border-right: 3px solid #4CAF50;
+        }
+        .nav-link:hover { background-color: #F3F4F6; }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="bg-bgAdmin text-gray-800 font-sans">
+    <form id="form1" runat="server">
+        
+        <div class="flex h-screen overflow-hidden">
+
+            <aside class="hidden md:flex flex-col w-64 bg-white border-r border-gray-200 h-full fixed left-0 top-0 z-20">
+                <div class="h-16 flex items-center px-6 border-b border-gray-100">
+                    <div class="flex items-center gap-2 text-primary font-black text-xl tracking-tighter">
+                        <span class="material-symbols-outlined text-3xl">eco</span>
+                        MonaFruit
+                    </div>
+                </div>
+
+                <div class="px-6 py-6">
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Admin Panel</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Admin" class="w-8 h-8 rounded-full bg-gray-100 border border-gray-200" />
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">Quản Trị Viên</p>
+                            <p class="text-[10px] text-green-600 font-medium flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 bg-green-500 rounded-full inline-block"></span> Online
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="flex-1 px-4 space-y-1 overflow-y-auto" id="sidebar-menu">
+                    
+                    <a href="ThongKeBaoCao.aspx" class="nav-link flex items-center gap-3 px-4 py-3 text-sm text-gray-600 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined">bar_chart</span>
+                        Thống kê & Báo cáo
+                    </a>
+
+                    <a href="QuanLyDonHang.aspx" class="nav-link flex items-center gap-3 px-4 py-3 text-sm text-gray-600 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        Quản lý Đơn hàng
+                    </a>
+
+                    <a href="QuanLySanPham.aspx" class="nav-link flex items-center gap-3 px-4 py-3 text-sm text-gray-600 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined">inventory_2</span>
+                        Quản lý Sản phẩm
+                    </a>
+
+                    <a href="QuanLyDanhMucSP.aspx" class="nav-link flex items-center gap-3 px-4 py-3 text-sm text-gray-600 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined">category</span>
+                        QL Danh mục SP
+                    </a>
+
+                    <a href="QuanLyBaiViet.aspx" class="nav-link flex items-center gap-3 px-4 py-3 text-sm text-gray-600 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined">article</span>
+                        Quản lý Bài viết
+                    </a>
+
+                    <a href="QuanLyMaGiamGia.aspx" class="nav-link flex items-center gap-3 px-4 py-3 text-sm text-gray-600 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined">local_offer</span>
+                        QL Mã giảm giá
+                    </a>
+
+                    <a href="QuanLyTaiKhoan.aspx" class="nav-link flex items-center gap-3 px-4 py-3 text-sm text-gray-600 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined">group</span>
+                        Quản lý Tài khoản
+                    </a>
+
+                </nav>
+
+                <div class="p-4 border-t border-gray-100">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-50 transition-colors">
+                        <span class="material-symbols-outlined">settings</span>
+                        Cài đặt hệ thống
+                    </a>
+                    <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" 
+                        CssClass="flex items-center gap-3 px-4 py-3 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors mt-1 cursor-pointer">
+                        <span class="material-symbols-outlined text-[20px]">logout</span>
+                        Đăng xuất
+                    </asp:LinkButton>
+                </div>
+            </aside>
+
+            <div class="flex-1 flex flex-col h-screen md:ml-64 relative">
+                
+                <header class="sticky top-0 z-10 flex items-center justify-between w-full h-16 px-6 bg-white/80 backdrop-blur-md border-b border-gray-200">
+                    
+                    <div class="flex items-center gap-4">
+                        <button type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100">
+                            <span class="material-symbols-outlined">menu</span>
+                        </button>
+                        
+                        <div class="hidden md:flex items-center relative">
+                            <span class="absolute left-3 text-gray-400 material-symbols-outlined text-[18px]">search</span>
+                            <input type="text" placeholder="Tìm kiếm nhanh..." class="pl-10 pr-4 py-2 bg-gray-100 border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary focus:bg-white transition-all outline-none" />
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <button type="button" class="p-2 text-gray-500 rounded-full hover:bg-gray-100 relative">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+                        </button>
+                        <div class="h-8 w-[1px] bg-gray-200"></div>
+                        <div class="flex items-center gap-2 cursor-pointer hover:opacity-80">
+                            <span class="text-sm font-semibold text-gray-700 hidden sm:block">Admin</span>
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Admin" class="w-9 h-9 rounded-full border border-gray-200" />
+                        </div>
+                    </div>
+                </header>
+
+                <main class="flex-1 overflow-y-auto p-6 bg-bgAdmin">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </main>
+
+            </div>
+        </div>
+    </form>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Lấy tên file hiện tại từ URL (VD: Dashboard.aspx)
+            var currentPage = window.location.pathname.split("/").pop();
+
+            // Tìm tất cả các thẻ a trong menu
+            var links = document.querySelectorAll("#sidebar-menu a");
+
+            links.forEach(function (link) {
+                // Nếu href của link trùng với trang hiện tại -> thêm class active
+                if (link.getAttribute("href") === currentPage) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

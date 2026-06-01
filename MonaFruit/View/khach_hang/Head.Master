@@ -1,0 +1,688 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Head.master.cs" Inherits="MonaFruit.View.khach_vang_lai.Head" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mona Fruit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#81c408",
+                        "background-light": "#ffffff",
+                        "text-light": "#4a5568",
+                    },
+                    fontFamily: {
+                        display: ["Quicksand", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Header Dropdown Menu */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* Mega Menu for Categories */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 800px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 50;
+            padding: 24px;
+        }
+        .dropdown:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+        }
+
+        /* Search Bar Enhancement */
+        .search-popular {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            padding: 12px;
+            display: none;
+            z-index: 40;
+        }
+        .search-wrapper:focus-within .search-popular {
+            display: block;
+        }
+
+        /* Weight Selection Styles */
+        .weight-option {
+            display: block;
+        }
+        
+        .weight-radio:checked + .weight-card {
+            border-color: #81c408;
+            background-color: #f0f9e8;
+            box-shadow: 0 4px 12px rgba(129, 196, 8, 0.2);
+            position: relative;
+        }
+
+        .weight-radio:checked + .weight-card::after {
+            content: '✓';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #81c408;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .weight-card {
+            transition: all 0.3s ease;
+        }
+
+        /* Chat Styles */
+        #chatBox {
+            position: fixed !important;
+            bottom: 90px !important;
+            right: 24px !important;
+            width: 380px !important;
+            height: 500px !important;
+            z-index: 9999 !important;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+
+        #chatBox.hidden-chat {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+            display: none !important;
+        }
+
+        #chatContent {
+            flex: 1;
+            overflow-y: auto !important;
+            padding: 16px;
+            background-color: #f9fafb;
+        }
+
+        #chatContent::-webkit-scrollbar { width: 6px; }
+        #chatContent::-webkit-scrollbar-track { background: #f1f1f1; }
+        #chatContent::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body class="font-display bg-background-light text-text-light relative">
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
+        <!-- Main Header -->
+        <div class="bg-white shadow-sm sticky top-0 z-40">
+            <div class="max-w-screen-xl mx-auto px-4">
+                <header class="py-4">
+                    <div class="flex items-center justify-between gap-8">
+                        <!-- Logo -->
+                        <div class="flex items-center">
+                            <a href="TrangChu.aspx" class="flex items-center gap-2 hover:opacity-80 transition" style="text-decoration: none;">
+                                <span style="color: #81c408; font-weight: 800; font-size: 28px; letter-spacing: -0.05em;">MonaFruit</span>
+                            </a>
+                        </div>
+
+                        <!-- Search Bar -->
+                        <div class="flex-1 max-w-2xl relative search-wrapper">
+                            <div class="relative w-full">
+                                <span class="material-icons-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 z-10">search</span>
+        
+                                <asp:TextBox ID="txtSearch" runat="server" 
+                                    CssClass="w-full pl-12 pr-32 py-3 border-2 border-gray-200 rounded-full focus:outline-none focus:border-primary transition-colors" 
+                                    placeholder="Tìm kiếm sản phẩm..."></asp:TextBox>
+
+                                <asp:LinkButton ID="btnSearch" runat="server" OnClick="btnSearch_Click" 
+                                    CssClass="absolute right-0 top-0 h-full px-6 bg-primary hover:bg-green-700 text-white font-bold rounded-r-full flex items-center justify-center transition-colors z-20">
+                                    Tìm kiếm
+                                </asp:LinkButton>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <!-- Panel cho người chưa đăng nhập -->
+                            <asp:Panel ID="pnlLoggedOut" runat="server" Visible="true">
+                                <a href="DangNhap.aspx" class="flex items-center gap-2 px-4 py-2 hover:bg-gray-50 rounded-lg transition" style="text-decoration: none; color: inherit;">
+                                    <span class="material-icons-outlined text-2xl text-gray-600">person_outline</span>
+                                    <div class="hidden lg:block text-left">
+                                        <div class="text-xs text-gray-500">Tài khoản</div>
+                                        <div class="text-sm font-semibold text-gray-800">Đăng nhập</div>
+                                    </div>
+                                </a>
+                            </asp:Panel>
+
+                            <!-- Panel cho người đã đăng nhập -->
+                            <asp:Panel ID="pnlLoggedIn" runat="server" Visible="false">
+                                <div class="dropdown">
+                                    <button type="button" class="flex items-center gap-2 px-4 py-2 hover:bg-gray-50 rounded-lg transition">
+                                        <!-- Avatar hình tròn với chữ cái đầu -->
+                                        <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg shadow-md">
+                                            <asp:Label ID="lblAvatarLetter" runat="server" Text="U"></asp:Label>
+                                        </div>
+                                        <div class="hidden lg:block text-left">
+                                            <div class="text-xs text-gray-500">Xin chào</div>
+                                            <div class="text-sm font-semibold text-gray-800">
+                                                <asp:Label ID="lblUserName" runat="server" Text="User"></asp:Label>
+                                            </div>
+                                        </div>
+                                        <span class="material-icons-outlined text-sm text-gray-600">expand_more</span>
+                                    </button>
+                                    
+                                    <!-- Dropdown Menu -->
+                                    <div class="dropdown-menu" style="min-width: 220px;">
+                                        <asp:LinkButton ID="btnTTCN" runat="server" OnClick="btnTTCN_Click" 
+                                            CssClass="block px-4 py-3 hover:bg-red-50 transition text-red-600 w-full text-left">
+                                            <span class="material-icons-outlined text-lg mr-2 align-middle">person</span>
+                                            Thông tin cá nhân
+                                        </asp:LinkButton>
+                                        <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" 
+                                            CssClass="block px-4 py-3 hover:bg-red-50 transition text-red-600 w-full text-left">
+                                            <span class="material-icons-outlined text-lg mr-2 align-middle">logout</span>
+                                            Đăng xuất
+                                        </asp:LinkButton>
+                                    </div>
+                                </div>
+                            </asp:Panel>
+
+                            <!-- Shopping Cart -->
+                            <button type="button" onclick="toggleCart()" class="relative p-2 hover:bg-gray-50 rounded-lg transition">
+                                <span class="material-icons-outlined text-2xl text-gray-600">shopping_cart</span>
+                                <asp:UpdatePanel ID="upCount" runat="server" UpdateMode="Conditional" RenderMode="Inline">
+                                    <ContentTemplate>
+                                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                                            <asp:Label ID="lblCartCount" runat="server" Text="0"></asp:Label>
+                                        </span>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Navigation Menu -->
+                <nav class="border-t border-gray-200">
+                    <div class="flex items-center justify-between py-3">
+                        <!-- Category Menu -->
+                        <div class="dropdown">
+                            <button type="button" class="flex items-center gap-2 px-6 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-opacity-90 transition">
+                                <span class="material-icons-outlined">menu</span>
+                                <span>Danh mục sản phẩm</span>
+                                <span class="material-icons-outlined text-sm">expand_more</span>
+                            </button>
+                            
+                            <!-- Mega Menu -->
+                            <div class="mega-menu">
+                                <div class="grid grid-cols-3 gap-6">
+                                    <div>
+                                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                            <span class="material-icons-outlined text-primary">eco</span>
+                                            Trái cây tươi
+                                        </h3>
+                                        <ul class="space-y-2">
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Táo & Chuối</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Dâu các loại</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Nho</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Xoài</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Dưa các loại</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                            <span class="material-icons-outlined text-primary">grass</span>
+                                            Rau củ tươi
+                                        </h3>
+                                        <ul class="space-y-2">
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Rau hàng ngày</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Ớt, Tỏi, Chanh</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Bí & Dưa chuột</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Rau gia vị</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Củ các loại</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                            <span class="material-icons-outlined text-primary">local_drink</span>
+                                            Đồ uống
+                                        </h3>
+                                        <ul class="space-y-2">
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Nước ép trái cây</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Sinh tố</a></li>
+                                            <li><a href="#" class="text-gray-600 hover:text-primary transition" style="text-decoration: none;">Sữa hạt</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Menu Links -->
+                        <div class="flex items-center gap-8">
+                            <a href="TrangChu.aspx" class="text-gray-700 hover:text-primary font-medium transition" style="text-decoration: none;">Trang chủ</a>
+                            <a href="GioiThieu.aspx" class="text-gray-700 hover:text-primary font-medium transition" style="text-decoration: none;">Giới thiệu</a>
+                            <a href="SanPham.aspx" class="text-gray-700 hover:text-primary font-medium transition" style="text-decoration: none;">Sản phẩm</a>
+                            <a href="TinTuc.aspx" class="text-gray-700 hover:text-primary font-medium transition" style="text-decoration: none;">Tin tức</a>
+                            <a href="LienHe.aspx" class="text-gray-700 hover:text-primary font-medium transition" style="text-decoration: none;">Liên hệ</a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <main>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="bg-gray-900 text-gray-400 pt-16 pb-8 text-sm mt-auto border-t border-gray-800">
+            <div class="max-w-screen-xl mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                    
+                    <div>
+                        <div class="flex items-center gap-1 mb-6 text-white">
+                            <span class="text-3xl font-black tracking-tighter">Mona<span class="text-primary">Fruit</span></span>
+                        </div>
+                        <p class="mb-6 leading-relaxed text-gray-400">
+                            Hệ thống cửa hàng trái cây nhập khẩu uy tín hàng đầu. Cam kết chất lượng, nguồn gốc rõ ràng, tươi ngon mỗi ngày.
+                        </p>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all no-underline text-lg">f</a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all no-underline text-lg">in</a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all no-underline text-lg">yt</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-bold text-base mb-6 uppercase tracking-wide border-b-2 border-primary w-fit pb-1">Liên hệ</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-primary mt-0.5">location_on</span>
+                                <span>123 Nguyễn Văn Linh, Q. Hải Châu, TP. Đà Nẵng</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="material-icons-outlined text-primary">phone_in_talk</span>
+                                <a href="tel:19001234" class="hover:text-primary transition no-underline">1900 1234 (8:00 - 21:00)</a>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="material-icons-outlined text-primary">mail</span>
+                                <a href="mailto:support@monafruit.com" class="hover:text-primary transition no-underline">support@monafruit.com</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-bold text-base mb-6 uppercase tracking-wide border-b-2 border-primary w-fit pb-1">Hỗ trợ khách hàng</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="hover:text-primary transition no-underline flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-600 rounded-full"></span> Hướng dẫn mua hàng</a></li>
+                            <li><a href="#" class="hover:text-primary transition no-underline flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-600 rounded-full"></span> Chính sách đổi trả</a></li>
+                            <li><a href="#" class="hover:text-primary transition no-underline flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-600 rounded-full"></span> Chính sách bảo mật</a></li>
+                            <li><a href="#" class="hover:text-primary transition no-underline flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-600 rounded-full"></span> Câu hỏi thường gặp</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-bold text-base mb-6 uppercase tracking-wide border-b-2 border-primary w-fit pb-1">Đăng ký nhận tin</h3>
+                        <p class="mb-4 text-gray-400">Nhận thông tin khuyến mãi và voucher giảm giá sớm nhất.</p>
+                        <div class="flex">
+                            <input type="text" placeholder="Email của bạn..." class="bg-gray-800 w-full px-4 py-2.5 rounded-l-md border-none focus:ring-1 focus:ring-primary text-white outline-none">
+                            <button class="bg-primary text-white px-4 py-2.5 rounded-r-md font-bold hover:bg-secondary transition no-underline">GỬI</button>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-xs text-gray-500 mb-2">Chấp nhận thanh toán:</p>
+                            <div class="flex gap-2">
+                                <div class="w-10 h-6 bg-white rounded flex items-center justify-center text-xs font-bold text-blue-800">VISA</div>
+                                <div class="w-10 h-6 bg-white rounded flex items-center justify-center text-xs font-bold text-red-600">MC</div>
+                                <div class="w-10 h-6 bg-white rounded flex items-center justify-center text-xs font-bold text-blue-500">Momo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-xs">
+                    <p>&copy; 2025 <strong class="text-gray-300">MonaFruit</strong>. All rights reserved. Designed for excellence.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Cart Sidebar -->
+        <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity"></div>
+        <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
+            <div class="flex items-center justify-between p-5 border-b border-gray-200 bg-gray-50">
+                <h2 class="text-xl font-bold text-gray-800">Giỏ Hàng</h2>
+                <button type="button" onclick="toggleCart()" class="text-gray-500 hover:text-red-500">
+                    <span class="material-icons-outlined text-2xl">close</span>
+                </button>
+            </div>
+            <asp:UpdatePanel ID="upCart" runat="server" UpdateMode="Always" class="flex-grow flex flex-col overflow-hidden">
+                <ContentTemplate>
+                    <div class="flex-grow p-5 overflow-y-auto">
+                        <asp:Repeater ID="rptGioHangMini" runat="server" OnItemCommand="rptGioHangMini_ItemCommand">
+                            <ItemTemplate>
+                                <div class="flex items-center gap-4 mb-4 pb-4 border-b border-gray-100 last:border-0">
+                                    <img src='<%# Eval("HinhAnh") %>' class="w-16 h-16 object-cover rounded-md border" />
+                                    <div class="flex-grow">
+                                        <h3 class="font-bold text-gray-800 text-sm"><%# Eval("TenSP") %></h3>
+                                        <div class="flex justify-between items-center mt-1">
+                                            <span class="text-gray-500 text-xs">SL: <%# Eval("SoLuong") %></span>
+                                            <span class="text-primary font-bold"><%# Eval("ThanhTien", "{0:N0} đ") %></span>
+                                        </div>
+                                    </div>
+                                    <asp:LinkButton ID="btnXoaMini" runat="server" CommandName="Xoa" CommandArgument='<%# Eval("sp_id") %>' CssClass="text-gray-400 hover:text-red-500">
+                                        <span class="material-icons-outlined">delete</span>
+                                    </asp:LinkButton>
+                                </div>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                        <asp:Label ID="lblEmptyCart" runat="server" Text="Giỏ hàng đang trống" Visible="false" CssClass="text-center block text-gray-500 mt-10"></asp:Label>
+                    </div>
+                    <div class="p-5 border-t border-gray-200 bg-gray-50">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-medium">Tổng cộng:</span>
+                            <span class="text-xl font-bold text-primary"><asp:Label ID="lblTongTienMini" runat="server" Text="0 đ"></asp:Label></span>
+                        </div>
+                        <a href="ThanhToan.aspx" class="block w-full bg-primary text-white text-center py-3 rounded-lg font-bold hover:bg-opacity-90 shadow-lg" style="text-decoration: none;">Thanh Toán Ngay</a>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+
+        <!-- Chatbot Button -->
+        <div style="position: fixed; bottom: 24px; right: 24px; z-index: 9999;">
+            <button type="button" onclick="toggleChat()" class="bg-primary hover:bg-green-700 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition hover:scale-110">
+                <span class="material-symbols-outlined text-3xl">smart_toy</span>
+            </button>
+        </div>
+
+        <!-- Chatbot Box -->
+        <div id="chatBox" class="hidden-chat">
+            <div class="bg-primary p-4 flex justify-between items-center text-white flex-none" style="height: 60px;">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined">smart_toy</span>
+                    <h3 class="font-bold">Trợ lý MonaFruit</h3>
+                </div>
+                <button type="button" onclick="toggleChat()" class="hover:text-gray-200">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div id="chatContent" class="space-y-3">
+                <div class="flex justify-start">
+                    <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm text-sm text-gray-800 border border-gray-100 max-w-[85%] break-words">
+                        Xin chào! Tôi có thể giúp gì cho bạn? Bạn có thể gửi ảnh trái cây để tôi tìm giúp nhé! 🍏
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 bg-white border-t border-gray-100 flex-none" style="min-height: 70px;">
+                <div id="imgPreviewArea" class="hidden mb-2 relative w-16 h-16">
+                    <img id="imgPreview" class="w-full h-full object-cover rounded-lg border" />
+                    <button type="button" onclick="clearImage()" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">×</button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <label class="cursor-pointer text-gray-400 hover:text-primary flex-none">
+                        <span class="material-symbols-outlined">image</span>
+                        <input type="file" id="fileInput" class="hidden" accept="image/*" onchange="handleImageUpload(this)">
+                    </label>
+
+                    <input type="text" id="txtMessage" class="flex-1 border-none bg-gray-100 rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Hỏi gì đó..." onkeypress="if(event.keyCode==13) { event.preventDefault(); sendMessage(); return false; }">
+                    
+                    <button type="button" onclick="sendMessage()" class="text-primary hover:text-green-700 p-1 flex-none">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+    <script>
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Weight Selection Functions
+        function updatePrice(weight, price) {
+            const priceDisplay = document.getElementById('displayPrice');
+            if (priceDisplay) {
+                priceDisplay.textContent = parseInt(price).toLocaleString('vi-VN') + 'đ';
+            }
+        }
+
+        function increaseQty() {
+            const qtyInput = document.getElementById('quantity');
+            if (qtyInput) {
+                qtyInput.value = parseInt(qtyInput.value) + 1;
+            }
+        }
+
+        function decreaseQty() {
+            const qtyInput = document.getElementById('quantity');
+            if (qtyInput && parseInt(qtyInput.value) > 1) {
+                qtyInput.value = parseInt(qtyInput.value) - 1;
+            }
+        }
+
+        function addToCart() {
+            const selectedWeight = document.querySelector('.weight-radio:checked');
+            const qtyInput = document.getElementById('quantity');
+            
+            if (selectedWeight && qtyInput) {
+                const weight = selectedWeight.value;
+                const price = selectedWeight.dataset.price;
+                const quantity = qtyInput.value;
+
+                console.log('Thêm vào giỏ:', {
+                    weight: weight + 'g',
+                    quantity: quantity,
+                    price: price,
+                    total: parseInt(price) * parseInt(quantity)
+                });
+
+                alert(`Đã thêm ${quantity} sản phẩm (${weight}g) vào giỏ hàng!`);
+            }
+        }
+    </script>
+
+    <script>
+        const API_KEY = "AIzaSyBZdLXz_tKxj3pnEFOcV_UfH6sTD3uJNb4";
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+        
+        const SYSTEM_PROMPT = `<%= ProductContextJson %>`;
+        let currentBase64 = "";
+
+        function toggleChat() {
+            const box = document.getElementById('chatBox');
+            if (box.classList.contains('hidden-chat')) {
+                box.classList.remove('hidden-chat');
+            } else {
+                box.classList.add('hidden-chat');
+            }
+        }
+
+        function handleImageUpload(input) {
+            if (input.files && input.files[0]) {
+                const r = new FileReader();
+                r.onload = function (e) {
+                    currentBase64 = e.target.result;
+                    document.getElementById('imgPreview').src = e.target.result;
+                    document.getElementById('imgPreviewArea').classList.remove('hidden');
+                };
+                r.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function clearImage() {
+            currentBase64 = "";
+            document.getElementById('fileInput').value = "";
+            document.getElementById('imgPreviewArea').classList.add('hidden');
+        }
+
+        function appendMessage(text, isUser, imgData = null) {
+            const chatContent = document.getElementById('chatContent');
+            let html = '';
+
+            if (isUser) {
+                html = `<div class="flex justify-end mb-2">
+                            <div class="bg-primary text-white p-3 rounded-lg rounded-tr-none shadow-sm text-sm max-w-[85%] break-words">
+                                ${imgData ? `<img src="${imgData}" class="w-full h-32 object-cover rounded mb-2 border border-white/20">` : ''}
+                                ${text}
+                            </div>
+                        </div>`;
+            } else {
+                let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+                html = `<div class="flex justify-start mb-2">
+                            <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm text-sm text-gray-800 border border-gray-100 max-w-[85%] break-words">
+                                ${formattedText}
+                            </div>
+                        </div>`;
+            }
+            chatContent.insertAdjacentHTML('beforeend', html);
+            chatContent.scrollTop = chatContent.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const txt = document.getElementById('txtMessage');
+            const msg = txt.value.trim();
+
+            if (!msg && !currentBase64) return;
+
+            appendMessage(msg, true, currentBase64);
+            txt.value = '';
+
+            let imgToSend = currentBase64 ? currentBase64.split(',')[1] : null;
+            clearImage();
+
+            const loadingId = 'loading-' + Date.now();
+            document.getElementById('chatContent').insertAdjacentHTML('beforeend',
+                `<div id="${loadingId}" class="flex justify-start mb-2"><div class="bg-white p-3 rounded-lg text-sm text-gray-500 italic">Đang suy nghĩ...</div></div>`);
+            document.getElementById('chatContent').scrollTop = document.getElementById('chatContent').scrollHeight;
+
+            const requestBody = {
+                contents: [{
+                    parts: [
+                        { text: SYSTEM_PROMPT + "\n\nCâu hỏi: " + msg }
+                    ]
+                }]
+            };
+
+            if (imgToSend) {
+                requestBody.contents[0].parts.push({
+                    inline_data: { mime_type: "image/jpeg", data: imgToSend }
+                });
+            }
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": API_KEY
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                const data = await response.json();
+                document.getElementById(loadingId).remove();
+
+                if (data.error) {
+                    appendMessage("Lỗi hệ thống: " + data.error.message, false);
+                } else if (data.candidates && data.candidates.length > 0) {
+                    const aiReply = data.candidates[0].content.parts[0].text;
+                    appendMessage(aiReply, false);
+                } else {
+                    appendMessage("Xin lỗi, tôi không thể trả lời câu hỏi này.", false);
+                }
+            } catch (error) {
+                document.getElementById(loadingId)?.remove();
+                appendMessage("Lỗi kết nối: " + error.message, false);
+            }
+        }
+    </script>
+    <!-- Chatbot Button -->
+<div style="position: fixed; bottom: 24px; right: 24px; z-index: 9999;">
+    ...
+</div>
+
+<!-- ✅ THÊM SCRIPT NÀY -->
+<script>
+    var isUserLoggedIn = <%= Session["UserID"] != null ? "true" : "false" %>;
+    // ... (phần còn lại của script)
+</script>
+
+</form>
+</body>
+</html>
